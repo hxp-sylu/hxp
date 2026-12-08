@@ -1,0 +1,57 @@
+{
+  "mode": "stored_predictions",
+  "model": "DG-YOLO26",
+  "image": "apricot.jpg",
+  "image_size": [
+    1856,
+    1392
+  ],
+  "coordinate_format": "xyxy_pixels",
+  "image_sha256": "9bd3638565a150d96721bab8e2aee76775c02999ea4b5bf1f4b1bfa62757ce4f",
+  "source": {
+    "dataset": "ATZD01",
+    "original_image": "Apricot_Cloudy day_Mobile camera6_3339.jpg",
+    "original_image_sha256": "b315d90594bd1ca5a8ff879950ff3ea144fa7736c176a0a7437fec70a36e1d7f",
+    "crop_xyxy": [
+      1544,
+      791,
+      3400,
+      2183
+    ]
+  },
+  "detections": [
+    {
+      "class_id": 0,
+      "label": "Mite infestation",
+      "confidence": 0.7259408235549927,
+      "bbox_xyxy": [
+        292.919921875,
+        292.01220703125,
+        1423.349609375,
+        1051.180908203125
+      ]
+    },
+    {
+      "class_id": 1,
+      "label": "BSH",
+      "confidence": 0.2711280584335327,
+      "bbox_xyxy": [
+        1438.861083984375,
+        588.6357421875,
+        1579.33837890625,
+        720.1595458984375
+      ]
+    },
+    {
+      "class_id": 1,
+      "label": "BSH",
+      "confidence": 0.2542942464351654,
+      "bbox_xyxy": [
+        766.776611328125,
+        356.3211669921875,
+        912.938232421875,
+        512.67578125
+      ]
+    }
+  ]
+}
