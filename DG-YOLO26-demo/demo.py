@@ -1,4 +1,4 @@
-"""Visualize stored DG-YOLO26 detections without model weights or inference."""
+"""Draw saved detections on a user-supplied image without running inference."""
 import argparse
 import hashlib
 import json
@@ -85,8 +85,8 @@ def visualize(image, detections, confidence, font_path=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--image", type=Path, default=ROOT / "examples/apricot.jpg")
-    parser.add_argument("--predictions", type=Path, default=ROOT / "examples/predictions.json")
+    parser.add_argument("--image", type=Path, required=True, help="Input image path.")
+    parser.add_argument("--predictions", type=Path, required=True, help="Matching prediction JSON file.")
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/demo_result.png")
     parser.add_argument("--conf", type=float, default=0.25, help="Display confidence threshold (0 to 1).")
     parser.add_argument("--font", type=Path, help="Optional TrueType font file.")

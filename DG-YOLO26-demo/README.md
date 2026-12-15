@@ -1,58 +1,50 @@
-# DG-YOLO26 — Visualization Demo
+# DG-YOLO26 visualization demo
 
-[中文说明](README_zh-CN.md)
+Draw bounding boxes, class labels and confidence scores on your own image using saved predictions. The script runs on a CPU with Pillow. It does not run the detector. No sample images, predictions or model weights are bundled with this demo.
 
-A small demonstration of how to visualize DG-YOLO26 detection results for apricot tree diseases and pests.
+We plan to release the full training and inference code after the paper is accepted.
 
-**The full implementation will be released after the paper is accepted.**
+## Run the demo
 
-This preview draws three stored DG-YOLO26 predictions on one example image. It runs without a GPU or model weights and does **not** perform model inference. Training code, model architecture, checkpoints, and the full dataset are not included in this preview.
-
-![Example visualization](examples/demo_preview.jpg)
-
-## Quick start
-
-Use Python 3.10 or later. From the demo directory, run:
+Use Python 3.10 or later. From the `DG-YOLO26-demo` directory, install Pillow and provide your image and its matching JSON file.
 
 ```bash
 python -m pip install -r requirements.txt
-python demo.py
-```
-
-The output is saved to `outputs/demo_result.png`. The default confidence threshold is `0.25`, which displays all three supplied detections: one mite infestation region and two bacterial shot hole (BSH) targets.
-
-To change the display threshold or output path:
-
-```bash
-python demo.py --conf 0.5 --output outputs/high_confidence.png
-```
-
-This filters the stored detections; it does not rerun the detector.
-
-## Files
-
-```text
-demo.py                     # Standalone visualization script
-requirements.txt            # Pillow dependency
-README.md                   # English instructions and release status
-README_zh-CN.md              # Chinese instructions
-examples/apricot.jpg         # One cropped example image
-examples/predictions.json    # Three stored DG-YOLO26 predictions
-examples/demo_preview.jpg    # Output preview shown above
-```
-
-## Use other saved predictions
-
-Supply a matching image and a JSON file with the same structure as the included example:
-
-```bash
 python demo.py --image your_image.jpg --predictions your_predictions.json
 ```
 
-`image_size` is `[width, height]`. Each detection contains `class_id`, `label`, `confidence`, and `bbox_xyxy` in pixel coordinates `[left, top, right, bottom]`. The optional `image_sha256` field checks that the image matches the predictions. If you provide a different image, update or omit this field in your own JSON file.
+The default output is `outputs/demo_result.png`. The display threshold is 0.25. To show only boxes with confidence scores of at least 0.5, run the following command.
 
-The supplied sample uses an identical crop of the original image and a translation of the stored box coordinates. Scores and predicted classes are unchanged. The JSON records the original image name, original image hash, crop, and packaged image hash. It contains no ground-truth labels.
+```bash
+python demo.py --image your_image.jpg --predictions your_predictions.json --conf 0.5 --output outputs/filtered.png
+```
 
-## Example image source
+Use `python demo.py --help` for all options.
 
-The example is a crop of `Apricot_Cloudy day_Mobile camera6_3339.jpg` from [ATZD01](https://github.com/meanlang/ATZD01). The image remains subject to the original dataset's terms. For the dataset description, see Li et al., [*Apnet: Lightweight network for apricot tree disease and pest detection in real-world complex backgrounds*](https://doi.org/10.1186/s13007-025-01324-5), *Plant Methods* (2025).
+## Prediction format
+
+The example below illustrates the JSON format with made-up values. Replace them with your image dimensions and detections.
+
+```json
+{
+  "image_size": [1280, 960],
+  "coordinate_format": "xyxy_pixels",
+  "detections": [
+    {
+      "class_id": 1,
+      "label": "BSH",
+      "confidence": 0.82,
+      "bbox_xyxy": [80, 60, 185, 175]
+    }
+  ]
+}
+```
+
+- `image_size` gives the width and height in pixels.
+- `bbox_xyxy` gives the left, top, right and bottom edges in pixels, measured from the top left of the image.
+- Use a nonnegative integer for `class_id`, a nonempty string for `label` and a score between 0 and 1 for `confidence`.
+- An optional top-level `image_sha256` field can hold the lowercase SHA-256 digest of your image file.
+
+## 中文说明
+
+请提供自己的图片和对应的预测 JSON 文件。脚本在图片上绘制检测框、类别和置信度，不运行模型推理。默认显示置信度不低于 0.25 的检测框。上面的 JSON 仅演示文件格式，其中的数值为虚构示例。完整训练和推理代码计划在论文录用后公开。
